@@ -1,0 +1,17 @@
+cancion;Para Elisa;Ludwig van Beethoven;Clasica;sonidos/para_elisa.wav;portadas/para_elisa.png
+cancion;Canon en Re;Johann Pachelbel;Clasica;sonidos/canon_en_re.wav;portadas/canon_en_re.png
+cancion;Las Cuatro Estaciones - Primavera;Antonio Vivaldi;Clasica;sonidos/primavera.wav;portadas/primavera.png
+cancion;Claro de Luna;Claude Debussy;Clasica;sonidos/claro_de_luna.wav;portadas/claro_de_luna.png
+cancion;Greensleeves;Tradicional;Folk;sonidos/greensleeves.wav;portadas/greensleeves.png
+cancion;Scarborough Fair;Tradicional;Folk;sonidos/scarborough_fair.wav;portadas/scarborough_fair.png
+cancion;Maple Leaf Rag;Scott Joplin;Jazz;sonidos/maple_leaf_rag.wav;portadas/maple_leaf_rag.png
+cancion;The Entertainer;Scott Joplin;Jazz;sonidos/the_entertainer.wav;portadas/the_entertainer.png
+cancion;When the Saints Go Marching In;Tradicional;Jazz;sonidos/saints.wav;portadas/saints.png
+cancion;Danza Hungara N5;Johannes Brahms;Clasica;sonidos/danza_hungara.wav;portadas/danza_hungara.png
+cancion;Beat de Estudio;Nacho;Electronica;sonidos/beat_de_estudio.wav;portadas/beat_de_estudio.png
+cancion;Riff de Madrugada;Nacho;Rock;sonidos/riff_de_madrugada.wav;portadas/riff_de_madrugada.png
+podcast;Cap 1 - Herencia;Vidas POO;1;sonidos/poo_e1.wav;portadas/vidaspoo.png
+podcast;Cap 2 - Interfaces;Vidas POO;2;sonidos/poo_e2.wav;portadas/vidaspoo.png
+podcast;Cap 3 - Patrones;Vidas POO;3;sonidos/poo_e3.wav;portadas/vidaspoo.png
+podcast;Cap 1 - Primer Parcial;Sobreviviendo ITI;1;sonidos/iti_e1.wav;portadas/sobreviviendoiti.png
+podcast;Cap 2 - Noches de Taller;Sobreviviendo ITI;2;sonidos/iti_e2.wav;portadas/sobreviviendoiti.png
