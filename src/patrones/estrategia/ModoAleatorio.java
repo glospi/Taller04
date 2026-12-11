@@ -49,4 +49,10 @@ public class ModoAleatorio implements EstrategiaReproduccion
   {
     return "Aleatorio";
   }
+
+  @Override
+  public String toString ()
+  {
+    return getNombre ();
+  }
 }

@@ -56,4 +56,10 @@ public class ModoPorDuracion implements EstrategiaReproduccion
   {
     return "Segun duracion";
   }
+
+  @Override
+  public String toString ()
+  {
+    return getNombre ();
+  }
 }

@@ -104,8 +104,7 @@ public class ReproductorAudio
       {
         pendientes.add (cancion);
       }
-    actual = pendientes.remove (0);
-    return cargarYReproducir (0, false);
+    return cargarPendiente ();
   }
 
   /**
@@ -304,6 +303,21 @@ public class ReproductorAudio
       }
     return pista.getMicrosecondPosition ();
   }
+
+  /**
+   * Retorna el frame actual del clip.
+   *
+   * @return frame actual, o 0 si no hay audio
+   */
+  public int getFrameActual ()
+  {
+    if (pista == null)
+      {
+        return 0;
+      }
+    return pista.getFramePosition ();
+  }
+
   /**
    * Retorna la duracion del audio actual.
    *
@@ -362,9 +376,36 @@ public class ReproductorAudio
 
   private void avanzar ()
   {
-    Cancion siguiente;
+    Audio siguiente;
+    Podcast podcast;
 
-    if (pendientes.isEmpty ())
+    if (!pendientes.isEmpty ())
+      {
+        historial.add (actual);
+        cerrarClip ();
+        cargarPendiente ();
+        return;
+      }
+
+    if (actual instanceof EpisodioPodcast)
+      {
+        podcast = ((EpisodioPodcast) actual).getPodcast ();
+        if (podcast == null)
+          {
+            siguiente = null;
+          }
+        else
+          {
+            siguiente = podcast.getEpisodioSiguiente
+              ((EpisodioPodcast) actual);
+          }
+      }
+    else
+      {
+        siguiente = null;
+      }
+
+    if (siguiente == null)
       {
         cerrarClip ();
         actual = null;
@@ -372,10 +413,23 @@ public class ReproductorAudio
       }
 
     historial.add (actual);
-    siguiente = pendientes.remove (0);
     cerrarClip ();
     actual = siguiente;
     cargarYReproducir (0, false);
+  }
+
+  private boolean cargarPendiente ()
+  {
+    while (!pendientes.isEmpty ())
+      {
+        actual = pendientes.remove (0);
+        if (cargarYReproducir (0, false))
+          {
+            return true;
+          }
+      }
+    actual = null;
+    return false;
   }
 
   private void manejarFin ()
@@ -422,8 +476,7 @@ public class ReproductorAudio
         actual = null;
         return;
       }
-    actual = pendientes.remove (0);
-    cargarYReproducir (0, false);
+    cargarPendiente ();
   }
 
   private boolean cargarYReproducir (long posicion, boolean mantenerPausa)
@@ -500,11 +553,22 @@ public class ReproductorAudio
     catch (LineUnavailableException e)
       {
         pista = null;
+        actual = null;
+        pausado = false;
         return false;
       }
     catch (IllegalArgumentException e)
       {
         pista = null;
+        actual = null;
+        pausado = false;
+        return false;
+      }
+    catch (SecurityException e)
+      {
+        pista = null;
+        actual = null;
+        pausado = false;
         return false;
       }
   }

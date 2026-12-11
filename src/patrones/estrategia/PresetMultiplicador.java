@@ -53,4 +53,10 @@ public abstract class PresetMultiplicador implements Preset
     return bandaGraves * graves + bandaMedios * medios
            + bandaAgudos * agudos;
   }
+
+  @Override
+  public String toString ()
+  {
+    return nombre;
+  }
 }

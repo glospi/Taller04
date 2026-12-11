@@ -35,4 +35,10 @@ public class ModoNormal implements EstrategiaReproduccion
   {
     return "Normal";
   }
+
+  @Override
+  public String toString ()
+  {
+    return getNombre ();
+  }
 }
