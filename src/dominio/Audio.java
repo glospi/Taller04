@@ -154,6 +154,6 @@ public abstract class Audio
   @Override
   public String toString ()
   {
-    return titulo;
+    return titulo + " - " + getArtistaOPodcast ();
   }
 }

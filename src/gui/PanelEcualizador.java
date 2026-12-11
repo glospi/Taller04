@@ -108,6 +108,7 @@ public class PanelEcualizador extends JPanel
     deslizador.setMinorTickSpacing (10);
     deslizador.setPaintTicks (true);
     deslizador.setPaintLabels (true);
+    deslizador.setEnabled (false);
     return deslizador;
   }
 

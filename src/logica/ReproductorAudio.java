@@ -63,7 +63,7 @@ public class ReproductorAudio
    * @param audio audio a reproducir
    * @return true si se pudo abrir el archivo de sonido
    */
-  public boolean reproducir (Audio audio)
+  public synchronized boolean reproducir (Audio audio)
   {
     if (audio == null)
       {
@@ -82,7 +82,7 @@ public class ReproductorAudio
    * @param listaReproduccion playlist a reproducir
    * @return true si se pudo abrir el primer audio
    */
-  public boolean reproducirPlaylist (Playlist listaReproduccion)
+  public synchronized boolean reproducirPlaylist (Playlist listaReproduccion)
   {
     List<Cancion> orden;
 
@@ -110,7 +110,7 @@ public class ReproductorAudio
   /**
    * Pausa o reanuda el audio actual.
    */
-  public void pausarReanudar ()
+  public synchronized void pausarReanudar ()
   {
     if (pista == null)
       {
@@ -131,7 +131,7 @@ public class ReproductorAudio
   /**
    * Salta al siguiente audio pendiente.
    */
-  public void siguiente ()
+  public synchronized void siguiente ()
   {
     if (actual == null)
       {
@@ -144,7 +144,7 @@ public class ReproductorAudio
   /**
    * Vuelve al audio anterior o reinicia el actual si no hay historial.
    */
-  public void anterior ()
+  public synchronized void anterior ()
   {
     Audio anteriorAudio;
     boolean estabaPausado;
@@ -178,7 +178,7 @@ public class ReproductorAudio
    *
    * @param estrategia nuevo modo
    */
-  public void setEstrategia (EstrategiaReproduccion estrategia)
+  public synchronized void setEstrategia (EstrategiaReproduccion estrategia)
   {
     List<Cancion> orden;
 
@@ -204,7 +204,7 @@ public class ReproductorAudio
    *
    * @param preajuste nuevo preset
    */
-  public void setPreset (Preset preajuste)
+  public synchronized void setPreset (Preset preajuste)
   {
     long posicion;
     boolean estabaPausado;
@@ -233,7 +233,7 @@ public class ReproductorAudio
   /**
    * Detiene todo y descarta la cola y el historial.
    */
-  public void detener ()
+  public synchronized void detener ()
   {
     salirDelAudioActual ();
     pendientes.clear ();
@@ -432,7 +432,7 @@ public class ReproductorAudio
     return false;
   }
 
-  private void manejarFin ()
+  private synchronized void manejarFin ()
   {
     Audio terminado;
     boolean eraPodcast;

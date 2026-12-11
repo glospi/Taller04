@@ -1,3 +1,4 @@
+// Lucas Ramirez || 22.325.313-k || ITI
 package app;
 
 import gui.VentanaPrincipal;

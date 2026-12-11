@@ -92,7 +92,8 @@ public class PanelWrapped extends JPanel
     VisitanteEstadisticas visitante;
 
     visitante = sistema.calcularEstadisticas ();
-    minutos.setText ("Minutos escuchados: " + visitante.getMinutosTotales ());
+    minutos.setText ("Minutos escuchados: " + visitante.getMinutosTotales ()
+                     + " min (" + visitante.getSegundosTotales () + " s)");
     masEscuchada.setText ("Mas escuchada: "
                           + describir (visitante.getMasEscuchada ()));
     masSaltada.setText ("Mas saltada: "

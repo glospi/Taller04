@@ -76,11 +76,15 @@ public class PanelPlaylists extends JPanel
   {
     JPanel izquierda;
     JPanel derecha;
+    JScrollPane desplazamientoListas;
+
+    desplazamientoListas = new JScrollPane (lista);
+    desplazamientoListas.setPreferredSize (new Dimension (180, 250));
 
     izquierda = new JPanel ();
     izquierda.setLayout (new BoxLayout (izquierda, BoxLayout.Y_AXIS));
     izquierda.add (new JLabel ("Playlists"));
-    izquierda.add (new JScrollPane (lista));
+    izquierda.add (desplazamientoListas);
     izquierda.add (crearBotonCrear ());
     izquierda.add (crearBotonReproducir ());
 
@@ -95,7 +99,6 @@ public class PanelPlaylists extends JPanel
     add (izquierda, BorderLayout.WEST);
     add (derecha, BorderLayout.CENTER);
     add (estado, BorderLayout.SOUTH);
-    lista.setPreferredSize (new Dimension (180, 250));
   }
 
   private JButton crearBotonCrear ()

@@ -267,6 +267,10 @@ public class PanelReproductor extends JPanel
     long minutos;
     long segundos;
 
+    if (microsegundos < 0)
+      {
+        microsegundos = 0;
+      }
     totalSegundos = microsegundos / 1000000L;
     minutos = totalSegundos / 60;
     segundos = totalSegundos % 60;

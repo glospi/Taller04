@@ -78,7 +78,7 @@ public class CargadorBiblioteca
         try
           {
             archivo = new File (RUTAS[i]);
-            return new Scanner (archivo);
+            return new Scanner (archivo, "UTF-8");
           }
         catch (FileNotFoundException e)
           {

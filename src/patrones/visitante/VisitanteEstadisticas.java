@@ -98,6 +98,16 @@ public class VisitanteEstadisticas implements VisitanteAudio
   }
 
   /**
+   * Retorna los segundos totales reproducidos.
+   *
+   * @return segundos escuchados, redondeados hacia abajo
+   */
+  public long getSegundosTotales ()
+  {
+    return microsTotales / 1000000L;
+  }
+
+  /**
    * Retorna la cancion mas escuchada.
    *
    * @return cancion mas escuchada, o null si no hay reproducciones
