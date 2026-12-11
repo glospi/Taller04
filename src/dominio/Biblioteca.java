@@ -67,6 +67,25 @@ public class Biblioteca
   }
 
   /**
+   * Retorna solo las canciones de la biblioteca.
+   *
+   * @return lista de canciones, en orden de carga
+   */
+  public List<Cancion> getCanciones ()
+  {
+    List<Cancion> canciones = new ArrayList<Cancion> ();
+
+    for (Audio audio : audios)
+      {
+        if (audio instanceof Cancion)
+          {
+            canciones.add ((Cancion) audio);
+          }
+      }
+    return canciones;
+  }
+
+  /**
    * Indica si la biblioteca no tiene audios.
    *
    * @return true si esta vacia

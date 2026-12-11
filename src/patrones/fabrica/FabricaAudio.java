@@ -9,8 +9,18 @@ import dominio.EpisodioPodcast;
  */
 public class FabricaAudio
 {
+  /** Tipo de linea para una cancion.  */
   public static final String TIPO_CANCION = "cancion";
+
+  /** Tipo de linea para un episodio de podcast.  */
   public static final String TIPO_PODCAST = "podcast";
+
+  /**
+   * Crea una fabrica de audios.
+   */
+  public FabricaAudio ()
+  {
+  }
 
   /**
    * Indica si el tipo de linea es conocido.

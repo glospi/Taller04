@@ -11,6 +11,9 @@ public class VisitanteDetalle implements VisitanteAudio
 {
   private String detalle;
 
+  /**
+   * Crea el visitante sin detalle calculado.
+   */
   public VisitanteDetalle ()
   {
     this.detalle = "";
@@ -32,12 +35,22 @@ public class VisitanteDetalle implements VisitanteAudio
     return detalle;
   }
 
+  /**
+   * Describe una cancion por artista y genero.
+   *
+   * @param cancion cancion visitada
+   */
   public void visitar (Cancion cancion)
   {
     detalle = "Artista: " + cancion.getArtista ()
               + " | Genero: " + cancion.getGenero ();
   }
 
+  /**
+   * Describe un episodio por podcast y numero.
+   *
+   * @param episodio episodio visitado
+   */
   public void visitar (EpisodioPodcast episodio)
   {
     detalle = "Podcast: " + episodio.getArtistaOPodcast ()

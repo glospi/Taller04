@@ -14,6 +14,7 @@ public abstract class Audio
   private String rutaSonido;
   private String rutaPortada;
   private long duracionMicros;
+  private long microsEscuchados;
   private int reproducciones;
   private int saltos;
 
@@ -32,6 +33,7 @@ public abstract class Audio
     this.rutaSonido = rutaSonido;
     this.rutaPortada = rutaPortada;
     this.duracionMicros = duracionMicros;
+    this.microsEscuchados = 0;
     this.reproducciones = 0;
     this.saltos = 0;
   }
@@ -88,6 +90,29 @@ public abstract class Audio
   public long getDuracionMicros ()
   {
     return duracionMicros;
+  }
+
+  /**
+   * Retorna cuantos microsegundos se escucharon realmente del audio.
+   *
+   * @return microsegundos escuchados
+   */
+  public long getMicrosEscuchados ()
+  {
+    return microsEscuchados;
+  }
+
+  /**
+   * Suma tiempo escuchado al audio.
+   *
+   * @param microsegundos microsegundos escuchados
+   */
+  public void sumarMicrosEscuchados (long microsegundos)
+  {
+    if (microsegundos > 0)
+      {
+        microsEscuchados += microsegundos;
+      }
   }
 
   /**

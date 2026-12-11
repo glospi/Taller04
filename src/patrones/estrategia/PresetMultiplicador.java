@@ -10,6 +10,14 @@ public abstract class PresetMultiplicador implements Preset
   private double medios;
   private double agudos;
 
+  /**
+   * Guarda el nombre y los multiplicadores del preset.
+   *
+   * @param nombre nombre visible
+   * @param graves multiplicador de graves
+   * @param medios multiplicador de medios
+   * @param agudos multiplicador de agudos
+   */
   protected PresetMultiplicador (String nombre, double graves,
                                  double medios, double agudos)
   {

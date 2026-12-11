@@ -6,8 +6,24 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Modo que ordena las canciones de la mas corta a la mas larga.
+ */
 public class ModoPorDuracion implements EstrategiaReproduccion
 {
+  /**
+   * Crea el modo Segun duracion.
+   */
+  public ModoPorDuracion ()
+  {
+  }
+
+  /**
+   * Ordena las canciones por duracion ascendente.
+   *
+   * @param canciones canciones pendientes
+   * @return copia ordenada por duracion
+   */
   public List<Cancion> ordenar (List<Cancion> canciones)
   {
     List<Cancion> ordenadas;

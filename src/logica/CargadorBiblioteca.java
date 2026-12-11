@@ -26,6 +26,9 @@ public class CargadorBiblioteca
 
   private FabricaAudio fabrica;
 
+  /**
+   * Crea el cargador con su fabrica de audios.
+   */
   public CargadorBiblioteca ()
   {
     this.fabrica = new FabricaAudio ();

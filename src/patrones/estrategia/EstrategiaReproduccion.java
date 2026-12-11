@@ -8,7 +8,18 @@ import java.util.List;
  */
 public interface EstrategiaReproduccion
 {
+  /**
+   * Ordena una lista de canciones pendientes.
+   *
+   * @param canciones canciones a ordenar
+   * @return nueva lista ordenada
+   */
   List<Cancion> ordenar (List<Cancion> canciones);
 
+  /**
+   * Retorna el nombre visible del modo.
+   *
+   * @return nombre del modo
+   */
   String getNombre ();
 }
