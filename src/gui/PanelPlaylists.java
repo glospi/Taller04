@@ -6,8 +6,6 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import javax.swing.BoxLayout;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
@@ -16,6 +14,8 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import logica.SistemaReproductor;
 
 /**
@@ -56,7 +56,7 @@ public class PanelPlaylists extends JPanel
     this.listaCanciones = new JList<Cancion> (modeloCanciones);
 
     construir ();
-    lista.addMouseListener (new EscuchadorSeleccion ());
+    lista.addListSelectionListener (new EscuchadorSeleccion ());
     refrescar ();
   }
 
@@ -196,27 +196,14 @@ public class PanelPlaylists extends JPanel
     estado.setText ("Reproduciendo: " + listaReproduccion.getNombre ());
   }
 
-  private class EscuchadorSeleccion implements MouseListener
+  private class EscuchadorSeleccion implements ListSelectionListener
   {
-    public void mouseClicked (MouseEvent evento)
+    public void valueChanged (ListSelectionEvent evento)
     {
-      mostrarCanciones ();
-    }
-
-    public void mousePressed (MouseEvent evento)
-    {
-    }
-
-    public void mouseReleased (MouseEvent evento)
-    {
-    }
-
-    public void mouseEntered (MouseEvent evento)
-    {
-    }
-
-    public void mouseExited (MouseEvent evento)
-    {
+      if (!evento.getValueIsAdjusting ())
+        {
+          mostrarCanciones ();
+        }
     }
   }
 }
