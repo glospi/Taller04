@@ -15,3 +15,6 @@ podcast;Cap 2 - Interfaces;Vidas POO;2;sonidos/poo_e2.wav;portadas/vidaspoo.png
 podcast;Cap 3 - Patrones;Vidas POO;3;sonidos/poo_e3.wav;portadas/vidaspoo.png
 podcast;Cap 1 - Primer Parcial;Sobreviviendo ITI;1;sonidos/iti_e1.wav;portadas/sobreviviendoiti.png
 podcast;Cap 2 - Noches de Taller;Sobreviviendo ITI;2;sonidos/iti_e2.wav;portadas/sobreviviendoiti.png
+cancion;Memphis Trap;Alex Morgan;Trap;sonidos/memphis_trap.wav;portadas/memphis_trap.png
+cancion;432 Hz;Atlas Audio;Ambiental;sonidos/frecuencia_432_hz.wav;portadas/frecuencia_432_hz.png
+cancion;Cumbia Tropical;Playlist Sons;Cumbia;sonidos/cumbia_tropical.wav;portadas/cumbia_tropical.png
